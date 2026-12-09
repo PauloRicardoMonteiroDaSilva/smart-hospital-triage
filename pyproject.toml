@@ -1,0 +1,32 @@
+# pyproject.toml
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smart-hospital-triage"
+version = "1.0.0"
+description = "Sistema híbrido de triagem hospitalar combinando Redes Bayesianas (pgmpy) e busca heurística A*."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pgmpy>=0.1.25",
+    "numpy>=1.26.0",
+    "pandas>=2.1.0",
+    "networkx>=3.2.0",
+    "matplotlib>=3.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v"
